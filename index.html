@@ -1,1 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INDIA LIVE DATA 24x7</title>
 
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:#05070b;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+.header{
+  height:11vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 3%;
+  border-bottom:1px solid #202632;
+  background:#080b11;
+}
+
+.title{
+  font-size:clamp(22px,3vw,48px);
+  font-weight:800;
+}
+
+.subtitle{
+  color:#8e99aa;
+  font-size:clamp(10px,1vw,18px);
+  margin-top:5px;
+}
+
+.live{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:bold;
+  color:#ff3b3b;
+  font-size:clamp(14px,1.4vw,24px);
+}
+
+.dot{
+  width:12px;
+  height:12px;
+  background:#ff2525;
+  border-radius:50%;
+  box-shadow:0 0 15px #ff2525;
+  animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+  50%{opacity:.35;}
+}
+
+.container{
+  height:81vh;
+  padding:2%;
+  display:grid;
+  grid-template-columns:1.35fr 1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:18px;
+}
+
+.card{
+  background:linear-gradient(145deg,#0d121b,#080b11);
+  border:1px solid #202938;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 10px 35px rgba(0,0,0,.35);
+}
+
+.card h2{
+  font-size:clamp(15px,1.5vw,26px);
+  color:#9da9ba;
+  margin-bottom:15px;
+}
+
+.big{
+  font-size:clamp(25px,3.2vw,55px);
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.small{
+  color:#8d98a8;
+  font-size:clamp(11px,1vw,18px);
+  margin-top:8px;
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid #1b222d;
+}
+
+.row:last-child{
+  border-bottom:0;
+}
+
+.value{
+  font-size:clamp(16px,1.7vw,30px);
+  font-weight:bold;
+}
+
+.green{
+  color:#35e58b;
+}
+
+.red{
+  color:#ff5252;
+}
+
+.blue{
+  color:#4ea1ff;
+}
+
+.population{
+  grid-row:span 2;
+}
+
+.footer{
+  height:8vh;
+  border-top:1px solid #202632;
+  background:#080b11;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 3%;
+  color:#707b8c;
+  font-size:clamp(10px,1vw,17px);
+}
+
+.update{
+  color:#35e58b;
+}
+
+@media(max-width:800px){
+  body{
+    overflow:auto;
+  }
+
+  .container{
+    height:auto;
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+  }
+
+  .population{
+    grid-row:auto;
+  }
+
+  .footer{
+    height:70px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+  <div>
+    <div class="title">🇮🇳 INDIA LIVE DATA</div>
+    <div class="subtitle">24×7 LIVE INFORMATION DASHBOARD</div>
+  </div>
+
+  <div class="live">
+    <span class="dot"></span>
+    LIVE
+  </div>
+
+</header>
+
+
+<main class="container">
+
+  <!-- POPULATION -->
+  <section class="card population">
+
+    <h2>👥 INDIA ESTIMATED POPULATION</h2>
+
+    <div class="big" id="population">
+      Loading...
+    </div>
+
+    <div class="small">
+      Estimated live counter
+    </div>
+
+    <br>
+
+    <div class="row">
+      <span>👶 Estimated Births Today</span>
+      <span class="value green" id="births">--</span>
+    </div>
+
+    <div class="row">
+      <span>⚰️ Estimated Deaths Today</span>
+      <span class="value red" id="deaths">--</span>
+    </div>
+
+    <div class="row">
+      <span>📈 Net Population Change</span>
+      <span class="value blue" id="net">--</span>
+    </div>
+
+  </section>
+
+
+  <!-- CLOCK -->
+  <section class="card">
+
+    <h2>🕐 INDIA TIME</h2>
+
+    <div class="big" id="clock">
+      --:--:--
+    </div>
+
+    <div class="small" id="date">
+      Loading...
+    </div>
+
+  </section>
+
+
+  <!-- BITCOIN -->
+  <section class="card">
+
+    <h2>₿ BITCOIN</h2>
+
+    <div class="big" id="btc">
+      Loading...
+    </div>
+
+    <div class="small" id="btcChange">
+      Updating...
+    </div>
+
+  </section>
+
+
+  <!-- WEATHER -->
+  <section class="card">
+
+    <h2>🌡️ WEATHER</h2>
+
+    <div class="row">
+      <span>Delhi</span>
+      <span class="value" id="delhiTemp">--°C</span>
+    </div>
+
+    <div class="row">
+      <span>Panipat / Haryana</span>
+      <span class="value" id="panipatTemp">--°C</span>
+    </div>
+
+    <div class="row">
+      <span>Wind Delhi</span>
+      <span class="value" id="wind">-- km/h</span>
+    </div>
+
+  </section>
+
+
+  <!-- AQI -->
+  <section class="card">
+
+    <h2>🌫️ AIR QUALITY</h2>
+
+    <div class="row">
+      <span>Delhi AQI</span>
+      <span class="value" id="aqi">--</span>
+    </div>
+
+    <div class="row">
+      <span>PM2.5</span>
+      <span class="value" id="pm25">--</span>
+    </div>
+
+    <div class="small">
+      Latest available measurement
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer class="footer">
+
+  <div>
+    INDIA LIVE DATA • 24×7
+  </div>
+
+  <div class="update">
+    ● AUTO UPDATE
+  </div>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   INDIA POPULATION
+   ========================= */
+
+/*
+   Approximate starting estimate.
+   This is clearly presented as an estimate,
+   not an official real-time population count.
+*/
+
+const basePopulation = 1463000000;
+
+const yearStart = new Date("2026-01-01T00:00:00+05:30");
+
+const now = new Date();
+
+const secondsSinceYear =
+  Math.max(0,(now-yearStart)/1000);
+
+/*
+   Approximate annual net increase.
+*/
+
+const annualNetIncrease = 9000000;
+
+const population =
+  basePopulation +
+  (secondsSinceYear * annualNetIncrease / 31536000);
+
+document.getElementById("population").innerText =
+  Math.floor(population).toLocaleString("en-IN");
+
+
+/* =========================
+   BIRTH / DEATH ESTIMATE
+   ========================= */
+
+const dayStart = new Date();
+dayStart.setHours(0,0,0,0);
+
+const secondsToday =
+  (new Date()-dayStart)/1000;
+
+/*
+   Approximate rates for visualization.
+*/
+
+const birthsPerDay = 65000;
+const deathsPerDay = 30000;
+
+const births =
+  Math.floor(secondsToday/86400*birthsPerDay);
+
+const deaths =
+  Math.floor(secondsToday/86400*deathsPerDay);
+
+document.getElementById("births").innerText =
+  births.toLocaleString("en-IN");
+
+document.getElementById("deaths").innerText =
+  deaths.toLocaleString("en-IN");
+
+document.getElementById("net").innerText =
+  (births-deaths).toLocaleString("en-IN");
+
+
+/* =========================
+   LIVE CLOCK
+   ========================= */
+
+function updateClock(){
+
+  const d = new Date();
+
+  const time =
+    d.toLocaleTimeString("en-IN",{
+      timeZone:"Asia/Kolkata",
+      hour12:false
+    });
+
+  const date =
+    d.toLocaleDateString("en-IN",{
+      timeZone:"Asia/Kolkata",
+      weekday:"long",
+      day:"2-digit",
+      month:"long",
+      year:"numeric"
+    });
+
+  document.getElementById("clock").innerText=time;
+  document.getElementById("date").innerText=date;
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+
+/* =========================
+   BITCOIN
+   ========================= */
+
+async function getBitcoin(){
+
+  try{
+
+    const url =
+    "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=inr&include_24hr_change=true";
+
+    const response = await fetch(url);
+
+    const data = await response.json();
+
+    const price =
+      data.bitcoin.inr;
+
+    const change =
+      data.bitcoin.inr_24h_change;
+
+    document.getElementById("btc").innerText =
+      "₹" + Math.round(price).toLocaleString("en-IN");
+
+    document.getElementById("btcChange").innerText =
+      "24H " +
+      (change>=0 ? "▲ " : "▼ ") +
+      Math.abs(change).toFixed(2) +
+      "%";
+
+    document.getElementById("btcChange").className =
+      "small " + (change>=0 ? "green":"red");
+
+  }catch(error){
+
+    document.getElementById("btc").innerText =
+      "Unavailable";
+
+    document.getElementById("btcChange").innerText =
+      "API temporarily unavailable";
+  }
+}
+
+getBitcoin();
+
+setInterval(getBitcoin,60000);
+
+
+/* =========================
+   WEATHER
+   ========================= */
+
+async function getWeather(){
+
+  try{
+
+    /* Delhi */
+
+    const delhiURL =
+    "https://api.open-meteo.com/v1/forecast?latitude=28.6139&longitude=77.2090&current=temperature_2m,wind_speed_10m";
+
+    const delhiResponse =
+      await fetch(delhiURL);
+
+    const delhi =
+      await delhiResponse.json();
+
+    document.getElementById("delhiTemp").innerText =
+      Math.round(delhi.current.temperature_2m) + "°C";
+
+    document.getElementById("wind").innerText =
+      Math.round(delhi.current.wind_speed_10m) + " km/h";
+
+
+    /* Panipat */
+
+    const panipatURL =
+    "https://api.open-meteo.com/v1/forecast?latitude=29.3909&longitude=76.9635&current=temperature_2m";
+
+    const panipatResponse =
+      await fetch(panipatURL);
+
+    const panipat =
+      await panipatResponse.json();
+
+    document.getElementById("panipatTemp").innerText =
+      Math.round(panipat.current.temperature_2m) + "°C";
+
+  }catch(error){
+
+    document.getElementById("delhiTemp").innerText =
+      "--°C";
+
+    document.getElementById("panipatTemp").innerText =
+      "--°C";
+  }
+}
+
+getWeather();
+
+setInterval(getWeather,600000);
+
+
+/* =========================
+   AQI
+   ========================= */
+
+async function getAQI(){
+
+  try{
+
+    const url =
+    "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=28.6139&longitude=77.2090&current=pm2_5,us_aqi";
+
+    const response =
+      await fetch(url);
+
+    const data =
+      await response.json();
+
+    document.getElementById("aqi").innerText =
+      data.current.us_aqi;
+
+    document.getElementById("pm25").innerText =
+      Math.round(data.current.pm2_5) + " µg/m³";
+
+  }catch(error){
+
+    document.getElementById("aqi").innerText =
+      "Unavailable";
+
+    document.getElementById("pm25").innerText =
+      "--";
+  }
+}
+
+getAQI();
+
+setInterval(getAQI,600000);
+
+</script>
+
+</body>
+</html>
